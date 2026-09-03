@@ -1,0 +1,10 @@
+# 深度学习学习笔记依赖（当前环境：Python 3.14 / CPU 版 PyTorch）
+numpy==2.5.2
+pandas==2.3.3
+matplotlib==3.11.1
+scikit-learn==1.9.0
+torch==2.13.0
+torchvision==0.28.0
+torchsummary==1.5.1
+# RNN 歌词案例分词用（当前环境未安装，需要时自行安装）
+jieba
