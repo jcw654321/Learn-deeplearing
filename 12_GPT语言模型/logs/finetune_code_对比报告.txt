@@ -1,0 +1,86 @@
+微调任务：Python 代码补全（语料 = 本仓库 01~10 章 45,522 token）
+基座：pretrain.pt（6层 / d_model=256 / 8头(32维) / MHA / block_size=128 / 位置编码=learned / 注意力=sdpa）
+学习率 0.001，400 步，batch 24
+======================================================================
+代码验证损失：3.2538 → 2.7262（下降 0.5276）
+预训练验证损失：8.3141 → 7.9417（变化 -0.3724）
+======================================================================
+
+>>> 微调前：
+【提示词】import torch
+
+【生成 1】import torch
+from torch.utils.data import torch.utils.data import torch.nn as optim ortim
+imp
+          （80 token，0.28s，290 tok/s）
+
+【提示词】def train():
+
+【生成 1】def train():
+ # 使用linear 调用训练
+ my_data = model.train()
+ # 3 数据集划分
+ data = DataLoader(valid_da
+          （80 token，0.23s，341 tok/s）
+
+【提示词】class RNN(nn.Module):
+
+【生成 1】class RNN(nn.Module):
+ self.__init___()
+ self, = '___main___':
+ # 获取数据
+ train_dataset, valid_dataset, 
+          （80 token，0.25s，320 tok/s）
+
+【提示词】optimizer = optim.Adam(
+【生成 1】optimizer = optim.Adam(model.parameters(), lr=0.01e-2, 3)
+ # 3 实例化优化方法：Adam优化方法， = model.pameters()
+ op
+          （80 token，0.23s，352 tok/s）
+
+【提示词】for epoch in range(20):
+
+【生成 1】for epoch in range(20):
+ lr linear = n.Linear(225, 125)
+ # 第二个隐藏层，也是1个输出的维度为 28
+ self.linear2 = nn.Linea
+          （80 token，0.21s，383 tok/s）
+
+
+>>> 微调后：
+【提示词】import torch
+
+【生成 1】import torch
+import matplotlib.pyplot as plt
+
+plt.rcParams['font.sans-serif'] = ['SimHei']
+pl
+          （80 token，0.30s，267 tok/s）
+
+【提示词】def train():
+
+【生成 1】def train():
+ my_list_x,my_list_y = read_data("data/name_classfication.txt")
+ name_class_data
+          （80 token，0.31s，262 tok/s）
+
+【提示词】class RNN(nn.Module):
+
+【生成 1】class RNN(nn.Module):
+ def __init__(self,input_size,hidden_size, n_layers):
+ super(My_GRU, self).__ini
+          （80 token，0.29s，271 tok/s）
+
+【提示词】optimizer = optim.Adam(
+【生成 1】optimizer = optim.Adam(model.parameters(), lr=0.001)
+ start_time = time.time()
+ total_iter_num = 0 #已训练
+          （80 token，0.31s，254 tok/s）
+
+【提示词】for epoch in range(20):
+
+【生成 1】for epoch in range(20):
+ for x_train in dataloader:
+ y_pred = model(x)
+ y_pred = y_torch.argmax(y_true, 
+          （80 token，0.27s，294 tok/s）

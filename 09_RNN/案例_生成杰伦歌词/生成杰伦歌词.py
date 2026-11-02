@@ -89,7 +89,7 @@ class RNN(nn.Module):
 def train():
     # 数据准备: 构建词表 → 切分样本(每条32个连续词) → 分批打乱
     unique_words, word_to_idx, word_count, corpus_idx = build_vocab()
-    dataset = LyricsDataset(corpus_idx, 32)
+    dataset = LyricsDataset(corpus_idx, 5)
     dataloader = DataLoader(dataset, batch_size=5, shuffle=True)
     # 模型: 嵌入/RNN输入维度128, 隐藏层256, 输出为词表大小
     model = RNN(input_size=128, hidden_size=256, unique_words_count=word_count)
@@ -130,5 +130,5 @@ def evaluate(start_word,sentence_length):
 if __name__ == "__main__":
     unique_words, word_to_idx, word_count, corpus_idx = build_vocab()
     dataset = LyricsDataset(corpus_idx,5)
-    train()
-    evaluate("西元前",50)
+    #train()
+    evaluate("娘子",100)

@@ -1,0 +1,81 @@
+{
+  "model_config": {
+    "vocab_size": 2783,
+    "block_size": 128,
+    "n_layer": 6,
+    "n_head": 8,
+    "n_embd": 256,
+    "n_kv_head": null,
+    "dropout": 0.2,
+    "bias": true,
+    "pos_emb": "learned",
+    "attn_impl": "sdpa",
+    "gelu": "tanh",
+    "tie_weights": true,
+    "init_std": 0.02
+  },
+  "train_config": {
+    "out_name": "pretrain_v3",
+    "lr": 0.002,
+    "min_lr": 0.0002,
+    "warmup_iters": 100,
+    "max_iters": 600,
+    "batch_size": 32,
+    "grad_accum": 1,
+    "weight_decay": 0.2,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "eval_interval": 100,
+    "eval_iters": 20,
+    "log_interval": 10,
+    "seed": 1337,
+    "device": "auto",
+    "num_threads": 0,
+    "resume_from": null
+  },
+  "history": {
+    "train": [
+      [
+        300,
+        2.8860995769500732
+      ],
+      [
+        400,
+        2.601816415786743
+      ],
+      [
+        500,
+        2.375704288482666
+      ],
+      [
+        600,
+        2.13602876663208
+      ]
+    ],
+    "val": [
+      [
+        300,
+        6.11009407043457
+      ],
+      [
+        400,
+        6.131217002868652
+      ],
+      [
+        500,
+        6.106534957885742
+      ],
+      [
+        600,
+        6.080259323120117
+      ]
+    ],
+    "best_val": 6.080259323120117,
+    "best_step": 600,
+    "elapsed_s": 350.78030059998855,
+    "tokens_per_sec": 3503.047343018441
+  },
+  "params": 5484288,
+  "tokens_seen": 1228800
+}
