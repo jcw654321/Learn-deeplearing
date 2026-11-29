@@ -19,9 +19,9 @@ def test_Decoder():
 
     embed = Embedding(100, 512)
     position = PositionalEncoding(0.1, 512)
-    encoder_layer = EncoderLayer(512, MultiHeadedAttention(512, 8), FeedForward(512, 2048))
+    encoder_layer = EncoderLayer(512, MultiHeadAttention(512, 8), FeedForward(512, 2048))
     encoder = Encoder(encoder_layer, 6)
-    decoder_layer = DecoderLayer(512, MultiHeadedAttention(512, 8), MultiHeadedAttention(512, 8), FeedForward(512, 2048))
+    decoder_layer = DecoderLayer(512, MultiHeadAttention(512, 8), MultiHeadAttention(512, 8), FeedForward(512, 2048))
     decoder = Decoder(decoder_layer, 6)
 
     x = embed(x)

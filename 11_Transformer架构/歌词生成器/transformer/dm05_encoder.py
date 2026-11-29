@@ -1,4 +1,4 @@
-from dm04_encoder_layer import  *
+from .dm04_encoder_layer import  *
 
 
 class Encoder(nn.Module):
@@ -17,7 +17,7 @@ def test_encoder():
     x = torch.randint(0, 100, (2, 4))  # Long类型词索引,取值[0,100)
     embed = Embedding(100, 512)
     position = PositionalEncoding(0.1, 512)
-    encoder_layer = EncoderLayer(512, MultiHeadedAttention(512, 8), FeedForward(512, 2048))
+    encoder_layer = EncoderLayer(512, MultiHeadAttention(512, 8), FeedForward(512, 2048))
     encoder = Encoder(encoder_layer, 6)
     x = embed(x)
     x = position(x)

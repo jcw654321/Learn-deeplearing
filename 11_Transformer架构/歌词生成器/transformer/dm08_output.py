@@ -1,4 +1,4 @@
-from dm07_decoder import *
+from .dm07_decoder import *
 
 
 class Generator(nn.Module):
@@ -7,6 +7,5 @@ class Generator(nn.Module):
         self.linear = nn.Linear(d_model,vocab_size)
 
     def forward(self,x):
-        x = self.linear(x)
+        return self.linear(x)
 
-        return F.log_softmax(x,dim = -1)

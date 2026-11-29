@@ -2,9 +2,7 @@ import copy
 
 import torch
 import torch.nn as nn
-import numpy as np
 import math
-import matplotlib.pyplot as plt
 import torch.nn.functional as F
 
 
@@ -49,7 +47,7 @@ class MultiHeadAttention(nn.Module):
             mask = mask.unsqueeze(1)
 
         query,key,value = [
-            l(x).view(x.size(0), -1, self.head, self.d_k).transpose(1, 2) #将x的shape由(batch_size,seq_len,embed_dim)改为(batch_size,seq_len,head,d_k)
+            l(x).view(x.size(0), -1, self.head, self.d_k).transpose(1, 2) #将x的shape由(batch_size,seq_len,embed_dim)改为(batch_size,head,seq_len,d_k)
             for l, x in zip(self.linears, (query, key, value)) #zip将多个容器中的元素打包成一个个元组，返回由这些元组组成的列表
         ]
 
