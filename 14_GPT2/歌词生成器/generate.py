@@ -133,7 +133,7 @@ if __name__ == "__main__":
     model, vocab = load_model(device=device)
     print(f"词表 {len(vocab)}, 设备 {device}")
 
-    for i, temp in enumerate((0.95, 1, 1.05), 1):
+    for i, temp in enumerate((0.9, 0.95, 1), 1):
         print("=" * 60)
         print(f"【温度 {temp} / top-k 40 / top-p 0.9 / rep 1.05  第 {i} 次】")
         print(generate(model, vocab, "恐惧刻在孩子们脸上",
