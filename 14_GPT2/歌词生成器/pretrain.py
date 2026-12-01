@@ -194,7 +194,7 @@ def main():
     scheduler = make_scheduler(optimizer, args.epochs * max(len(train_loader), 1), args.warmup_steps)
 
     os.makedirs(MODEL_DIR, exist_ok=True)
-    save_path = os.path.join(MODEL_DIR, "gpt2_pretrain.pth")
+    save_path = os.path.join(MODEL_DIR, "gpt2_pretrain.pth_sdpa")
     best_val, best_epoch, history = fit(
         model, train_loader, val_loader, optimizer, scheduler, device, args.epochs,
         tag="预训练", patience=args.patience, save_path=save_path,
@@ -207,10 +207,10 @@ def main():
     print(f"预训练结束: 最佳验证损失 {best_val:.4f} (Epoch {best_epoch})")
     print(f"权重: {save_path}")
 
-    plot_history(history, os.path.join(IMAGES_DIR, "pretrain_损失曲线.png"),
+    plot_history(history, os.path.join(IMAGES_DIR, "pretrain_损失曲线_sdpa.png"),
                  best_epoch, title=f"预训练损失曲线（词表 {len(vocab)}）")
     os.makedirs(LOGS_DIR, exist_ok=True)
-    with open(os.path.join(LOGS_DIR, "pretrain_history.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(LOGS_DIR, "pretrain_history_sdpa.json"), "w", encoding="utf-8") as f:
         json.dump({"train": history["train"], "val": history["val"],
                    "best_epoch": best_epoch, "best_val": best_val,
                    "vocab_size": len(vocab), "args": vars(args)},

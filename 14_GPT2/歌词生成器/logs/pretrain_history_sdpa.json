@@ -1,0 +1,35 @@
+{
+  "train": [
+    5.474492908091772,
+    4.614499928270067,
+    4.365471009981064
+  ],
+  "val": [
+    4.798213291707774,
+    4.435323162834243,
+    4.311726645667954
+  ],
+  "best_epoch": 3,
+  "best_val": 4.311726645667954,
+  "vocab_size": 6000,
+  "args": {
+    "corpus": [
+      "D:\\03_Dev\\02_Python\\深度学习\\14_GPT2\\歌词生成器\\data\\pretrain"
+    ],
+    "min_freq": 3,
+    "max_vocab": 6000,
+    "window": 256,
+    "stride": 256,
+    "batch": 32,
+    "epochs": 3,
+    "lr": 0.001,
+    "warmup_steps": 350,
+    "weight_decay": 0.1,
+    "val_ratio": 0.05,
+    "patience": 4,
+    "seed": 1337,
+    "corpus_ratio": 1.0,
+    "lyrics_ratio": 0.2,
+    "lyrics_val_ratio": 0.1
+  }
+}
